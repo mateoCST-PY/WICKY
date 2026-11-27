@@ -38,6 +38,11 @@ public class UserController {
 
     @PostMapping
     public ResponseEntity<?> crear(@Valid @RequestBody Usuario usuario) {
+        // the if statement checks if a user with the same document already exists in
+        // the database by calling the existsByDocumento method of the UserRepository.
+        // If a user with the same document is found, it returns a ResponseEntity with a
+        // status of HttpStatus.CONFLICT (409) and a message indicating that a user with
+        // that document already exists.
         if (repo.existsByDocumento(usuario.getDocumento())) {
             return ResponseEntity.status(HttpStatus.CONFLICT)
                     .body(Map.of("documento", "Ya existe un usuario con ese documento"));

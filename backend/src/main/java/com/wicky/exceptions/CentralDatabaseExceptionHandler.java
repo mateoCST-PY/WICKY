@@ -10,6 +10,9 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
+// The CentralDatabaseExceptionHandler class is a exception handler that
+// handles validation errors in the db
+
 public class CentralDatabaseExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
